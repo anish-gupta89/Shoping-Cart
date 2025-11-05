@@ -4,5 +4,8 @@ data class AllProductsResponse(
     val limit: Int,
     val products: List<Product>,
     val skip: Int,
-    val total: Int
+    val total: Int,
+    val code: Int,
+    val message: String
+
 )

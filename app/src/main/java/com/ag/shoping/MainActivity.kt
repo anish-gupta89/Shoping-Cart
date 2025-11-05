@@ -6,17 +6,23 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.mutableStateOf
@@ -24,27 +30,49 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight.Companion.Bold
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ag.shoping.network.model.AllProductsResponse
 import com.ag.shoping.repository.ExampleRepository
+import com.ag.shoping.ui.theme.ProductsList
 import com.ag.shoping.ui.theme.ShoppingCartTheme
 
 class MainActivity : ComponentActivity() {
 
     private val viewModel: ExampleRepository by viewModels()
 
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        viewModel.getProductList()
+        // viewModel.getProductList()
 
         enableEdgeToEdge()
         setContent {
             ShoppingCartTheme {
+                ProductsList()
+            }
+        }
+        /*setContent {
+            val dataToRemember = remember {
+                mutableStateOf(0)
+            }
+        val data =     viewModel.counters.collectAsState(10)//.let {
+               // dataToRemember.value = it.value
+          //  }
+            ShoppingCartTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+
+
+
+                    viewModel.counters.collectAsStateWithLifecycle().let {
+                        println("======>>>>>>${it.value}")
+                    }
 
 
                     var apiResponseText by remember {
@@ -53,17 +81,65 @@ class MainActivity : ComponentActivity() {
                         )
                     }
                     viewModel.productList.observeAsState().value?.let {
-                        print("Anish ${it.products[0]}")
                         apiResponseText = it
                     }
 
-                    Greeting(
+
+                    Column(modifier = Modifier.fillMaxSize().padding(top = 20.dp)) {
+                        Text(
+                            modifier = Modifier
+                                .padding(innerPadding)
+                                .fillMaxWidth(),
+                            text = data.value.toString(),
+                            textAlign = TextAlign.Center,
+                            style = TextStyle(
+                                fontWeight = Bold,
+                                fontSize = 22.sp
+                            )
+                        )
+
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(innerPadding),
+                            horizontalArrangement = Arrangement.SpaceEvenly
+                        ) {
+                            Button(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(80.dp)
+                                    .padding(10.dp)
+                                    .weight(1.0f), onClick = {
+                                    viewModel.incrementCounter()
+                                }, shape = RoundedCornerShape(10.dp)
+                            ) {
+                                Text("Increment")
+                            }
+
+                            Button(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(80.dp)
+                                    .padding(10.dp)
+                                    .weight(1.0f), onClick = {
+                                    viewModel.decrementCounter()
+                                }, shape = RoundedCornerShape(10.dp)
+                            ) {
+                                Text("Decrement")
+                            }
+                        }
+                    }
+
+
+
+
+                    *//*Greeting(
                         data = apiResponseText,
                         modifier = Modifier.padding(innerPadding)
-                    )
+                    )*//*
                 }
             }
-        }
+        }*/
     }
 }
 
@@ -110,6 +186,6 @@ fun Greeting(data: AllProductsResponse?, modifier: Modifier = Modifier) {
 @Composable
 fun GreetingPreview() {
     ShoppingCartTheme {
-        //  Greeting("Android")
+         // Greeting("Android")
     }
 }
